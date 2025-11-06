@@ -307,15 +307,16 @@ class BangumiArchiveDataSource(DataSource):
                     metadata = self._get_metadata_from_archive(
                         item.get("related_subject_id", 0)
                     )
-                    result = {
-                        "name": metadata.get("name"),
-                        "name_cn": metadata.get("name_cn"),
-                        "relation": item.get("relation_type"),
-                        "id": metadata.get("id"),
-                        # 忽略 images 字段
-                        "images": "",
-                    }
-                    result_list.append(result)
+                    if metadata is not None:
+                        result = {
+                            "name": metadata.get("name"),
+                            "name_cn": metadata.get("name_cn"),
+                            "relation": item.get("relation_type"),
+                            "id": metadata.get("id"),
+                            # 忽略 images 字段
+                            "images": "",
+                        }
+                        result_list.append(result)
                 except Exception as e:
                     logger.error(f"构建Archive关联条目 {subject_id} 出错: {e}")
                     continue
